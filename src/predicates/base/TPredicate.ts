@@ -13,44 +13,9 @@ export enum EPredicateIdentifier {
   LESS_THAN = "lessThan",
 }
 
-// export type TPrimitiveTypeCondition<
-//   TPredicateName extends EPredicateIdentifier,
-//   T,
-// > = {
-//   [key in TPredicateName]: T;
-// };
-
-// export type TReferenceTypeCondition<
-//   TPredicateName extends EPredicateIdentifier,
-//   T,
-// > = {
-//   [key in TPredicateName]: {
-//     [P in TPathAccessor<T>]?: PathValue<T, P>;
-//   };
-// };
-
 export type TObjectCondition<T> = {
   [P in TPathAccessor<T>]?: PathValue<T, P>;
 };
-
-// export type TLeafTypeCondition<T> =
-//   // Handle arrays first
-//   T extends readonly (infer U)[]
-//     ? { [P in TPathAccessor<T>]?: PathValue<T, P> }
-//     : // Handle objects (but exclude built-ins)
-//       T extends object
-//       ? T extends string | number | boolean | Function | Date | RegExp
-//         ? T
-//         : { [P in TPathAccessor<T>]?: PathValue<T, P> }
-//       : // Handle primitives
-//         T;
-
-// export type TCombiningTypeCondition<
-//   TPredicateName extends EPredicateIdentifier,
-//   T,
-// > = {
-//   [key in TPredicateName]: TPredicate<T>[];
-// };
 
 export type PathValue<
   T,
