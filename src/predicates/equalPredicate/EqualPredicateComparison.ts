@@ -14,7 +14,6 @@ export class EqualPredicateComparison<
     valueExtractor: IValueExtractor<T, TValueType>,
   ) {
     super(EPredicateIdentifier.EQUAL);
-    console.log("Equal predicate in constructor: ", predicate);
     this.predicate = predicate;
     this.valueExtractor = valueExtractor;
   }
