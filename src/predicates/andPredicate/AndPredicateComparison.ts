@@ -1,13 +1,17 @@
 import { ICompoundPredicateComparison } from "../base/ICompoundPredicateComparison";
-import { TPredicate } from "../base/TPredicate";
+import { IPredicateComparison } from "../base/IPredicateComparison";
+import { EPredicateIdentifier } from "../base/TPredicate";
 
-export class AndPredicateComparison<
-  T,
-> extends ICompoundPredicateComparison<T> {
-    public addPredicate(predicate: TPredicate<T>): void {
-        throw new Error("Method not implemented.");
-    }
-    public validate(content: T): boolean {
-        throw new Error("Method not implemented.");
-    }
+export class AndPredicateComparison<T> extends ICompoundPredicateComparison<T> {
+  constructor() {
+    super(EPredicateIdentifier.AND);
+  }
+  public addPredicate(predicate: IPredicateComparison<T>): void {
+    this.childrenPredicates.push(predicate);
+  }
+  public validate(content: T): boolean {
+    return this.childrenPredicates.reduce((accResult, current) => {
+      return accResult && current.validate(content);
+    }, true);
+  }
 }
