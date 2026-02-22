@@ -2,13 +2,11 @@ import { IPredicateComparison } from "../base/IPredicateComparison";
 import { createBuilderRegistry } from "../base/predicateBuilder/builderRegistry";
 import { IPredicateBuilder } from "../base/predicateBuilder/IPredicateBuilder";
 import { getPredicateIdentifier } from "../base/predicateBuilder/utils";
-import { EPredicateIdentifier, TPredicate } from "../base/TPredicate";
 import { AndPredicateComparison } from "./AndPredicateComparison";
+import { TAndPredicate } from "./TAndPredicate";
 
 export class AndPredicateBuilder<T> implements IPredicateBuilder<T> {
-  build(
-    predicate: TPredicate<TPredicate[], EPredicateIdentifier.AND>,
-  ): IPredicateComparison<T> {
+  build(predicate: TAndPredicate<T>): IPredicateComparison<T> {
     const builderRegistry = createBuilderRegistry();
     const andPredicateComparison = new AndPredicateComparison();
     const predicates = predicate.and ?? [];
