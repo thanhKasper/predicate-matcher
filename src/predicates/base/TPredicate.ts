@@ -1,9 +1,18 @@
+import { TAndPredicate } from "../andPredicate/TAndPredicate";
+import { TEqualPredicate } from "../equalPredicate/TEqualPredicate";
+import { TLessThanPredicate } from "../lessThanPredicate/TLessThanPredicate";
+
 export type TPredicate<
   TPredicateValue = unknown,
   TPredicateName extends EPredicateIdentifier = EPredicateIdentifier,
 > = {
   [key in TPredicateName]?: TPredicateValue;
 };
+
+export type TUnionPredicate<T> =
+  | TAndPredicate<T>
+  | TEqualPredicate<T | TObjectCondition<T>>
+  | TLessThanPredicate<T | TObjectCondition<T>>;
 
 export type Primitives = string | number | undefined | boolean | bigint;
 
