@@ -21,6 +21,7 @@ export class PathAccessValueExtractor<T> implements IValueExtractor<
     actual: T,
     leafPredicate: TPredicate<TObjectCondition<T>>,
   ): void {
+    console.log("Less Than Predicate: ", leafPredicate);
     const predicateObj = leafPredicate[predicateKey];
     if (!predicateObj) return;
     const predicateAccessorPaths = Object.keys(
@@ -42,6 +43,8 @@ export class PathAccessValueExtractor<T> implements IValueExtractor<
   ): PathValue<T, TPathAccessor<T>> {
     const fields = path.split(".");
     let current: any = actual;
+    console.log(fields);
+    console.log("Current:", current);
     for (const field of fields) {
       if (Array.isArray(current) && field.startsWith("[")) {
         const index = field.slice(1, -1) as TArrayIndex;
@@ -64,7 +67,9 @@ export class PathAccessValueExtractor<T> implements IValueExtractor<
         current &&
         current[field as keyof typeof current]
       ) {
+        console.log("This is object");
         current = current[field];
+        console.log("Current:", current);
       }
     }
     return current;

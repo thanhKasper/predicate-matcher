@@ -1,9 +1,6 @@
-import {
-  EPredicateIdentifier,
-  TPredicate
-} from "../base/TPredicate";
+import { EPredicateIdentifier, TPredicate } from "../base/TPredicate";
 
-export type TEqualPredicate<TComparisonType> = TPredicate<
+export type TEqualPredicate<TComparisonType = unknown> = TPredicate<
   TComparisonType,
   EPredicateIdentifier.EQUAL
 >;

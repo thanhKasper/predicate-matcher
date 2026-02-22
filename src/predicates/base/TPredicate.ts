@@ -10,6 +10,7 @@ export type Primitives = string | number | undefined | boolean | bigint;
 export enum EPredicateIdentifier {
   EQUAL = "equal",
   AND = "and",
+  LESS_THAN = "lessThan",
 }
 
 // export type TPrimitiveTypeCondition<
