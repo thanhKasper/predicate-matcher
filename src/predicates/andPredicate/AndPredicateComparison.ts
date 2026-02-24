@@ -1,10 +1,9 @@
 import { ICompoundPredicateComparison } from "../base/predicateComparison/ICompoundPredicateComparison";
 import { IPredicateComparison } from "../base/predicateComparison/IPredicateComparison";
-import { EPredicateIdentifier } from "../base/TPredicate";
 
 export class AndPredicateComparison<T> extends ICompoundPredicateComparison<T> {
   constructor() {
-    super(EPredicateIdentifier.AND);
+    super("and");
   }
   public addPredicate(predicate: IPredicateComparison<T>): void {
     this.childrenPredicates.push(predicate);

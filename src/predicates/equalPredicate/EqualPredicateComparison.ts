@@ -1,5 +1,4 @@
 import { IPredicateComparison } from "../base/predicateComparison/IPredicateComparison";
-import { EPredicateIdentifier } from "../base/TPredicate";
 import { IValueExtractor } from "../base/valueExtractor/IValueExtractor";
 import { TEqualPredicate } from "./TEqualPredicate";
 
@@ -13,7 +12,7 @@ export class EqualPredicateComparison<
     predicate: TEqualPredicate,
     valueExtractor: IValueExtractor<T, TValueType>,
   ) {
-    super(EPredicateIdentifier.EQUAL);
+    super("equal");
     this.predicate = predicate;
     this.valueExtractor = valueExtractor;
   }

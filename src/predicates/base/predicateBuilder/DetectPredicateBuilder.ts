@@ -15,7 +15,7 @@ export class DetectPredicateBuilder<T> implements IPredicateBuilder<T> {
   build(predicate: TPredicate): IPredicateComparison<T> {
     const predicateContent = getPredicateContent(predicate);
     if (!predicateContent) {
-      return new NonePredicateComparison(EPredicateIdentifier.EMPTY);
+      return new NonePredicateComparison("empty");
     } else if (Array.isArray(predicateContent)) {
       this.predicateTree.changePredicateBuilder(
         new CompoundPredicateBuilder<T>(this.predicateTree),

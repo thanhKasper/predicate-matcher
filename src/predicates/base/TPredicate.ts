@@ -16,12 +16,19 @@ export type TUnionPredicate<T> =
 
 export type Primitives = string | number | undefined | boolean | bigint;
 
-export enum EPredicateIdentifier {
-  EMPTY = "empty",
-  EQUAL = "equal",
-  AND = "and",
-  LESS_THAN = "lessThan",
+export type BasePredicateIdentifier = "empty" | "equal" | "and" | "lessThan";
+
+declare global {
+  namespace PredicateMatcher {
+    interface CustomPredicateIdentifiers {}
+  }
 }
+
+export type EPredicateIdentifier = (
+  | BasePredicateIdentifier
+  | keyof PredicateMatcher.CustomPredicateIdentifiers
+) &
+  string;
 
 export type TObjectCondition<T> = {
   [P in TPathAccessor<T>]?: PathValue<T, P>;

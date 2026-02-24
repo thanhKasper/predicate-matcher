@@ -1,5 +1,5 @@
-import { EPredicateIdentifier, TUnionPredicate } from "../base/TPredicate";
+import { TUnionPredicate } from "../base/TPredicate";
 
 export type TAndPredicate<T> = {
-  [EPredicateIdentifier.AND]: TUnionPredicate<T>[];
+  and: TUnionPredicate<T>[];
 };

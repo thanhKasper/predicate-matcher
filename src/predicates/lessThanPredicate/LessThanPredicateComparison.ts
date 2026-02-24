@@ -1,5 +1,4 @@
 import { IPredicateComparison } from "../base/predicateComparison/IPredicateComparison";
-import { EPredicateIdentifier } from "../base/TPredicate";
 import { IValueExtractor } from "../base/valueExtractor/IValueExtractor";
 import { TLessThanPredicate } from "./TLessThanPredicate";
 
@@ -13,7 +12,7 @@ export class LessThanPredicateComparison<
     predicate: TLessThanPredicate,
     valueExtractor: IValueExtractor<T, TValueType>,
   ) {
-    super(EPredicateIdentifier.LESS_THAN);
+    super("lessThan");
     this.predicate = predicate;
     this.valueExtractor = valueExtractor;
   }

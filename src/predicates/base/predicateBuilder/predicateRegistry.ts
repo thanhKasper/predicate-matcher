@@ -13,16 +13,15 @@ export const predicateComparionRegistry: Record<
     valueExtractor: IValueExtractor<T, TValueType>;
   }) => IPredicateComparison<T>
 > = {
-  [EPredicateIdentifier.EMPTY]: () =>
-    new NonePredicateComparison(EPredicateIdentifier.EMPTY),
-  [EPredicateIdentifier.EQUAL]: (kwargs) => {
+  empty: () => new NonePredicateComparison("empty"),
+  equal: (kwargs) => {
     if (!kwargs)
       throw new Error("This predicate require arguments, please provide");
     const { predicate, valueExtractor } = kwargs;
     return new EqualPredicateComparison(predicate, valueExtractor);
   },
-  [EPredicateIdentifier.AND]: () => new AndPredicateComparison(),
-  [EPredicateIdentifier.LESS_THAN]: (kwargs) => {
+  and: () => new AndPredicateComparison(),
+  lessThan: (kwargs) => {
     if (!kwargs)
       throw new Error("This predicate require arguments, please provide");
     const { predicate, valueExtractor } = kwargs;
