@@ -1,4 +1,3 @@
-import { IValueExtractor } from "../base/IValueExtractor";
 import {
   EPredicateIdentifier,
   PathValue,
@@ -7,6 +6,7 @@ import {
   TPathAccessor,
   TPredicate,
 } from "../TPredicate";
+import { IValueExtractor } from "./IValueExtractor";
 
 export class PathAccessValueExtractor<T> implements IValueExtractor<
   T,

@@ -1,6 +1,6 @@
-import { IPredicateComparison } from "./IPredicateComparison";
 import { DetectPredicateBuilder } from "./predicateBuilder/DetectPredicateBuilder";
 import { IPredicateBuilder } from "./predicateBuilder/IPredicateBuilder";
+import { IPredicateComparison } from "./predicateComparison/IPredicateComparison";
 import { TPredicate } from "./TPredicate";
 
 export class PredicateTreeConstruct<T = unknown> {

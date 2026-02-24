@@ -1,6 +1,6 @@
-import { IPredicateComparison } from "../base/IPredicateComparison";
-import { IValueExtractor } from "../base/IValueExtractor";
+import { IPredicateComparison } from "../base/predicateComparison/IPredicateComparison";
 import { EPredicateIdentifier } from "../base/TPredicate";
+import { IValueExtractor } from "../base/valueExtractor/IValueExtractor";
 import { TLessThanPredicate } from "./TLessThanPredicate";
 
 export class LessThanPredicateComparison<

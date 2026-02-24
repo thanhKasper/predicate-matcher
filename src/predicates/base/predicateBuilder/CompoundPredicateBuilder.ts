@@ -1,5 +1,5 @@
 import { ICompoundPredicateComparison } from "../predicateComparison/ICompoundPredicateComparison";
-import { IPredicateComparison } from "../IPredicateComparison";
+import { IPredicateComparison } from "../predicateComparison/IPredicateComparison";
 import { PredicateTreeConstruct } from "../PredicateTreeConstruct";
 import { TPredicate } from "../TPredicate";
 import { DetectPredicateBuilder } from "./DetectPredicateBuilder";

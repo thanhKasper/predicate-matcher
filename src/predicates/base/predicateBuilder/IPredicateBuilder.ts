@@ -1,4 +1,4 @@
-import { IPredicateComparison } from "../IPredicateComparison";
+import { IPredicateComparison } from "../predicateComparison/IPredicateComparison";
 import { TPredicate } from "../TPredicate";
 
 export interface IPredicateBuilder<T> {

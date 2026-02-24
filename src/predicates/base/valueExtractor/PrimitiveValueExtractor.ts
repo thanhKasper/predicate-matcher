@@ -1,5 +1,5 @@
-import { IValueExtractor } from "../base/IValueExtractor";
 import { EPredicateIdentifier, TPredicate } from "../TPredicate";
+import { IValueExtractor } from "./IValueExtractor";
 
 export class PrimitiveValueExtractor<T> implements IValueExtractor<T, T> {
   public iterateOverPredicateConditions(

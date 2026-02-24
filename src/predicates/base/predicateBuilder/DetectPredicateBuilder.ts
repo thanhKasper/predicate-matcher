@@ -1,4 +1,4 @@
-import { IPredicateComparison } from "../IPredicateComparison";
+import { IPredicateComparison } from "../predicateComparison/IPredicateComparison";
 import { NonePredicateComparison } from "../predicateComparison/NonePredicateComparison";
 import { PredicateTreeConstruct } from "../PredicateTreeConstruct";
 import { EPredicateIdentifier, TPredicate } from "../TPredicate";

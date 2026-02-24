@@ -1,10 +1,10 @@
 import { AndPredicateComparison } from "../../andPredicate/AndPredicateComparison";
 import { EqualPredicateComparison } from "../../equalPredicate/EqualPredicateComparison";
 import { LessThanPredicateComparison } from "../../lessThanPredicate/LessThanPredicateComparison";
-import { IPredicateComparison } from "../IPredicateComparison";
-import { IValueExtractor } from "../IValueExtractor";
+import { IPredicateComparison } from "../predicateComparison/IPredicateComparison";
 import { NonePredicateComparison } from "../predicateComparison/NonePredicateComparison";
 import { EPredicateIdentifier, TPredicate } from "../TPredicate";
+import { IValueExtractor } from "../valueExtractor/IValueExtractor";
 
 export const predicateComparionRegistry: Record<
   EPredicateIdentifier,

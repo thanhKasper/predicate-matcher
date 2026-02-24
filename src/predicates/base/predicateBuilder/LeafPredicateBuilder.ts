@@ -1,11 +1,11 @@
 import { PathAccessValueExtractor } from "../valueExtractor/PathAccessValueExtractor";
 import { PrimitiveValueExtractor } from "../valueExtractor/PrimitiveValueExtractor";
-import { IPredicateComparison } from "../IPredicateComparison";
-import { IValueExtractor } from "../IValueExtractor";
 import { TObjectCondition, TPredicate } from "../TPredicate";
 import { IPredicateBuilder } from "./IPredicateBuilder";
 import { predicateComparionRegistry } from "./predicateRegistry";
 import { getPredicateIdentifier } from "./utils";
+import { IPredicateComparison } from "../predicateComparison/IPredicateComparison";
+import { IValueExtractor } from "../valueExtractor/IValueExtractor";
 
 // This State design pattern is overkill consider an easier solution, this is for learning purposes.
 export class LeafPredicateBuilder<T> implements IPredicateBuilder<T> {

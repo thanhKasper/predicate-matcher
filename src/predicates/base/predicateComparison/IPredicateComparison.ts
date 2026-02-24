@@ -1,4 +1,4 @@
-import { EPredicateIdentifier } from "./TPredicate";
+import { EPredicateIdentifier } from "../TPredicate";
 
 export abstract class IPredicateComparison<T = unknown, TValueType = unknown> {
   protected predicateIdentifier: EPredicateIdentifier;
