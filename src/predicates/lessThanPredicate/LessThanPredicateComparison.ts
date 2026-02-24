@@ -7,10 +7,10 @@ export class LessThanPredicateComparison<
   T,
   TValueType,
 > extends IPredicateComparison<T> {
-  private predicate: TLessThanPredicate<T>;
+  private predicate: TLessThanPredicate;
   private valueExtractor: IValueExtractor<T, TValueType>;
   constructor(
-    predicate: TLessThanPredicate<T>,
+    predicate: TLessThanPredicate,
     valueExtractor: IValueExtractor<T, TValueType>,
   ) {
     super(EPredicateIdentifier.LESS_THAN);

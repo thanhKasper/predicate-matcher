@@ -1,4 +1,4 @@
-import { ICompoundPredicateComparison } from "../base/ICompoundPredicateComparison";
+import { ICompoundPredicateComparison } from "../base/predicateComparison/ICompoundPredicateComparison";
 import { IPredicateComparison } from "../base/IPredicateComparison";
 import { EPredicateIdentifier } from "../base/TPredicate";
 

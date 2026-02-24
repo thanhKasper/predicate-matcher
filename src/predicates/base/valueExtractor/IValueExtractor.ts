@@ -1,6 +1,6 @@
 import { EPredicateIdentifier, TPredicate } from "./TPredicate";
 
-export interface IValueExtractor<T, TValueType> {
+export interface IValueExtractor<T, TValueType = unknown> {
   iterateOverPredicateConditions(
     callback: (expect: TValueType, actual: TValueType) => void,
     predicateKey: EPredicateIdentifier,

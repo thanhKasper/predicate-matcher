@@ -6,6 +6,8 @@ export function getPredicateIdentifier(
   return Object.keys(predicate)[0] as EPredicateIdentifier;
 }
 
-export function isLeafPredicate(predicate: TPredicate): boolean {
-  return Array.isArray(predicate[getPredicateIdentifier(predicate)]);
+export function getPredicateContent<TValueType>(
+  predicate: TPredicate<TValueType>,
+) {
+  return predicate[getPredicateIdentifier(predicate)];
 }

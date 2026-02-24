@@ -6,7 +6,7 @@ import {
   TObjectCondition,
   TPathAccessor,
   TPredicate,
-} from "../base/TPredicate";
+} from "../TPredicate";
 
 export class PathAccessValueExtractor<T> implements IValueExtractor<
   T,

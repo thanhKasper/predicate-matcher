@@ -17,6 +17,7 @@ export type TUnionPredicate<T> =
 export type Primitives = string | number | undefined | boolean | bigint;
 
 export enum EPredicateIdentifier {
+  EMPTY = "empty",
   EQUAL = "equal",
   AND = "and",
   LESS_THAN = "lessThan",

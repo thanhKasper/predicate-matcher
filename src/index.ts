@@ -14,10 +14,18 @@ console.log(
       courses: ["CO2001", "CO3025", "CO4011"],
     },
     {
-      equal: {
-        age: 23,
-        "courses.[$first]": "CO2001",
-      },
+      and: [
+        {
+          equal: {
+            age: 23,
+          },
+        },
+        {
+          equal: {
+            "courses.[1]": "CO3025",
+          },
+        },
+      ],
     },
   ),
 );

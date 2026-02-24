@@ -1,5 +1,5 @@
 import { IPredicateComparison } from "./base/IPredicateComparison";
-import { PredicateBuilder } from "./base/predicateBuilder/PredicateBuilder";
+import { PredicateTreeConstruct } from "./base/PredicateTreeConstruct";
 import { TUnionPredicate } from "./base/TPredicate";
 
 export const matchesPredicate = <T>(
@@ -7,7 +7,7 @@ export const matchesPredicate = <T>(
   predicate: TUnionPredicate<T>,
 ) => {
   const predicateComparison: IPredicateComparison<T> =
-    new PredicateBuilder().build(predicate);
+    new PredicateTreeConstruct().buildTree(predicate);
 
   return predicateComparison.validate(content);
 };

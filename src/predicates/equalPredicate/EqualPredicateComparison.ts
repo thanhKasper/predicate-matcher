@@ -7,10 +7,10 @@ export class EqualPredicateComparison<
   T,
   TValueType,
 > extends IPredicateComparison<T> {
-  private predicate: TEqualPredicate<T>;
+  private predicate: TEqualPredicate;
   private valueExtractor: IValueExtractor<T, TValueType>;
   constructor(
-    predicate: TEqualPredicate<T>,
+    predicate: TEqualPredicate,
     valueExtractor: IValueExtractor<T, TValueType>,
   ) {
     super(EPredicateIdentifier.EQUAL);
