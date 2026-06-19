@@ -1,7 +1,3 @@
-import { TAndPredicate } from "../andPredicate/TAndPredicate";
-import { TEqualPredicate } from "../equalPredicate/TEqualPredicate";
-import { TLessThanPredicate } from "../lessThanPredicate/TLessThanPredicate";
-
 export type TPredicate<
   TPredicateValue = unknown,
   TPredicateName extends EPredicateIdentifier = EPredicateIdentifier,
@@ -9,26 +5,19 @@ export type TPredicate<
   [key in TPredicateName]?: TPredicateValue;
 };
 
-export type TUnionPredicate<T> =
-  | TAndPredicate<T>
-  | TEqualPredicate<T | TObjectCondition<T>>
-  | TLessThanPredicate<T | TObjectCondition<T>>;
-
 export type Primitives = string | number | undefined | boolean | bigint;
 
-export type BasePredicateIdentifier = "empty" | "equal" | "and" | "lessThan";
+export type EPredicateIdentifier =
+  | "empty"
+  | keyof PredicateMatcher.CustomPredicateTypes;
 
-declare global {
-  namespace PredicateMatcher {
-    interface CustomPredicateIdentifiers {}
-  }
-}
+type CustomPredicateUnion<T> = {
+  [K in keyof PredicateMatcher.CustomPredicateTypes<T>]: {
+    [P in K]: PredicateMatcher.CustomPredicateTypes<T>[K];
+  };
+}[keyof PredicateMatcher.CustomPredicateTypes<T>];
 
-export type EPredicateIdentifier = (
-  | BasePredicateIdentifier
-  | keyof PredicateMatcher.CustomPredicateIdentifiers
-) &
-  string;
+export type TUnionPredicate<T> = CustomPredicateUnion<T>;
 
 export type TObjectCondition<T> = {
   [P in TPathAccessor<T>]?: PathValue<T, P>;

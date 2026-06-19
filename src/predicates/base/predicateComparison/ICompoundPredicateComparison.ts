@@ -4,5 +4,7 @@ export abstract class ICompoundPredicateComparison<
   T,
 > extends IPredicateComparison<T> {
   protected childrenPredicates: IPredicateComparison<T>[] = [];
-  public abstract addPredicate(predicate: IPredicateComparison<T>): void;
+  public addPredicate(predicate: IPredicateComparison<T>): void {
+    this.childrenPredicates.push(predicate);
+  }
 }

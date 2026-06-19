@@ -1,6 +1,11 @@
-import { EPredicateIdentifier, TPredicate } from "../base/TPredicate";
+import { TObjectCondition } from "../base/TPredicate";
 
-export type TLessThanPredicate<TComparisonType = unknown> = TPredicate<
-  TComparisonType,
-  "lessThan"
->;
+declare global {
+  namespace PredicateMatcher {
+    interface CustomPredicateTypes<T = unknown> {
+      lessThan: TObjectCondition<T> | T;
+    }
+  }
+}
+
+export {};

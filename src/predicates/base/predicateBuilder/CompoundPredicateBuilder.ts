@@ -4,7 +4,7 @@ import { PredicateTreeConstruct } from "../PredicateTreeConstruct";
 import { TPredicate } from "../TPredicate";
 import { DetectPredicateBuilder } from "./DetectPredicateBuilder";
 import { IPredicateBuilder } from "./IPredicateBuilder";
-import { predicateComparionRegistry } from "./predicateRegistry";
+import { predicateComparisonRegistry } from "./predicateRegistry";
 import { getPredicateContent, getPredicateIdentifier } from "./utils";
 
 // This State design pattern is overkill consider an easier solution, this is for learning purposes.
@@ -15,7 +15,7 @@ export class CompoundPredicateBuilder<T> implements IPredicateBuilder<T> {
   }
   build(predicate: TPredicate<TPredicate[]>): IPredicateComparison<T> {
     const predicates = getPredicateContent(predicate) ?? [];
-    const andPredicateComparison = predicateComparionRegistry[
+    const andPredicateComparison = predicateComparisonRegistry[
       getPredicateIdentifier(predicate)
     ]() as ICompoundPredicateComparison<T>;
 

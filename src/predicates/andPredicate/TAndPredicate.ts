@@ -1,5 +1,11 @@
 import { TUnionPredicate } from "../base/TPredicate";
 
-export type TAndPredicate<T> = {
-  and: TUnionPredicate<T>[];
-};
+declare global {
+  namespace PredicateMatcher {
+    interface CustomPredicateTypes<T = unknown> {
+      and: TUnionPredicate<T>[];
+    }
+  }
+}
+
+export {};

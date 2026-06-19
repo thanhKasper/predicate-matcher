@@ -2,7 +2,7 @@ import { PathAccessValueExtractor } from "../valueExtractor/PathAccessValueExtra
 import { PrimitiveValueExtractor } from "../valueExtractor/PrimitiveValueExtractor";
 import { TObjectCondition, TPredicate } from "../TPredicate";
 import { IPredicateBuilder } from "./IPredicateBuilder";
-import { predicateComparionRegistry } from "./predicateRegistry";
+import { predicateComparisonRegistry } from "./predicateRegistry";
 import { getPredicateIdentifier } from "./utils";
 import { IPredicateComparison } from "../predicateComparison/IPredicateComparison";
 import { IValueExtractor } from "../valueExtractor/IValueExtractor";
@@ -18,7 +18,7 @@ export class LeafPredicateBuilder<T> implements IPredicateBuilder<T> {
     } else {
       valueExtractor = new PathAccessValueExtractor();
     }
-    const leafPredicateComparison = predicateComparionRegistry[
+    const leafPredicateComparison = predicateComparisonRegistry[
       getPredicateIdentifier(predicate)
     ]({ predicate, valueExtractor });
 

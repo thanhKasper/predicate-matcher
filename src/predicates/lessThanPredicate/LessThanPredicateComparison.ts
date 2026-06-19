@@ -1,15 +1,15 @@
 import { IPredicateComparison } from "../base/predicateComparison/IPredicateComparison";
+import { TPredicate } from "../base/TPredicate";
 import { IValueExtractor } from "../base/valueExtractor/IValueExtractor";
-import { TLessThanPredicate } from "./TLessThanPredicate";
 
 export class LessThanPredicateComparison<
   T,
   TValueType,
 > extends IPredicateComparison<T> {
-  private predicate: TLessThanPredicate;
+  private predicate: TPredicate;
   private valueExtractor: IValueExtractor<T, TValueType>;
   constructor(
-    predicate: TLessThanPredicate,
+    predicate: TPredicate,
     valueExtractor: IValueExtractor<T, TValueType>,
   ) {
     super("lessThan");

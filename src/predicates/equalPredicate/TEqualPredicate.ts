@@ -1,6 +1,11 @@
-import { TPredicate } from "../base/TPredicate";
+import { TObjectCondition } from "../base/TPredicate";
 
-export type TEqualPredicate<TComparisonType = unknown> = TPredicate<
-  TComparisonType,
-  "equal"
->;
+declare global {
+  namespace PredicateMatcher {
+    interface CustomPredicateTypes<T = unknown> {
+      equal: TObjectCondition<T> | T;
+    }
+  }
+}
+
+export {};
